@@ -18,7 +18,7 @@ for i, q in enumerate(QUESTIONS, 1):
     print(f"\n{'=' * 20} Q{i}: {q}")
     start = time.perf_counter()
     out = graph.invoke(cast(State, {"messages": [HumanMessage(q)], "steps": 0}))
-    for m in out["messages"][1:-1]:                     # specialist answers (outer level only)
+    for m in out["messages"][1:-1]: # outer level only
         print(f"  [{m.name}] {m.text[:150]}...")
     print(f"\nFINAL REPLY:\n{out['messages'][-1].text}")
     print(f"({time.perf_counter() - start:.1f}s)")
