@@ -11,3 +11,6 @@ wheels/
 # Virtual environments
 .venv/
 .env
+
+data/demo_checkpoints.db*
+data/demo

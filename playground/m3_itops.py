@@ -17,7 +17,7 @@ graph = build_supervisor_graph()
 for i, q in enumerate(QUESTIONS, 1):
     print(f"\n{'=' * 20} Q{i}: {q}")
     start = time.perf_counter()
-    out = graph.invoke(cast(State, {"messages": [HumanMessage(q)], "steps": 0}))
+    out = graph.invoke(cast(State, {"messages": [HumanMessage(q)], "steps": 0, "revisions": 0, "critique": None}))
     for m in out["messages"][1:-1]: # outer level only
         print(f"  [{m.name}] {m.text[:150]}...")
     print(f"\nFINAL REPLY:\n{out['messages'][-1].text}")

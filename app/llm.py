@@ -11,5 +11,5 @@ load_dotenv()
 _limiter = InMemoryRateLimiter(requests_per_second=0.30, check_every_n_seconds=0.1, max_bucket_size=1)
 
 def get_llm(temperature: float = 0.0):
-    return init_chat_model(os.getenv("MODEL", "google_genai:gemini-3.5-flash-lite"),
+    return init_chat_model(os.getenv("MODEL", "google_genai:gemini-3.5-flash-lite"), temperature=temperature,
         rate_limiter=_limiter)
